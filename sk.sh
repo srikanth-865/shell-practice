@@ -5,7 +5,7 @@ echo "please run with root user"
 exit 1
 fi
 
-dnf list installed $1 
+dnf list installed $1  
 
 validate()
 {
@@ -17,7 +17,7 @@ validate()
     fi
 }
 
-if [ $? -ne 0 ];then
+if [ $? -eq 0 ];then
 echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
