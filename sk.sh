@@ -17,7 +17,7 @@ validate()
     fi
 }
 
-if [ $? -eq 0 ];then
+if [ $? -ne 0 ];then
 echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
