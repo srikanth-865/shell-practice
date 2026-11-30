@@ -18,7 +18,6 @@ validate()
 }
 if [ $? -eq 0 ];then
 echo "$1 is already installed...........skipping"
-exit 1
 else 
 echo "-----installing $1 ---------"
 dnf install $1 -y
