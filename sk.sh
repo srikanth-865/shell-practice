@@ -1,8 +1,7 @@
 #!/bin/bash
-start_time=$(date +%S)
-sleep 5
-
-stop_time=$(date +%S)
-total_time=$(($stop_time-$start_time))
-echo "total time is $total_time"
- 
+echo "we pass values $@"
+echo "we pass values $#"
+echo "we pass values $1"
+echo "we pass values $0"
+echo "we pass values $PWD"
+echo "we pass values $?"
