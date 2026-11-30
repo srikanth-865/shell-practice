@@ -1,5 +1,5 @@
 #!/bin/bash
 
-read username
-echo "terminal u gave name is $username"
+read USER_NAME
+echo "terminal u gave name is $USER_NAME"
 
