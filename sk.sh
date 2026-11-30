@@ -1,7 +1,5 @@
 #!/bin/bash
 
-sk=$1
-sk2=$2
+read username
+echo "terminal u gave name is $username"
 
-echo "this is code $sk"
-echo "this is code $sk2"  
