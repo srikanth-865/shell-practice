@@ -1,3 +1,3 @@
 #!/bin/bash
-time = $(date)
+time=$(date)
 echo "date is $time"
