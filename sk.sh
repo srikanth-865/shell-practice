@@ -9,7 +9,7 @@ dnf list installed $1
 
 validate()
 {
-    if [ $2 - ne 0 ];then
+    if [ $2 -ne 0 ];then
     echo "$1 is not installed"
     exit 1
     else
