@@ -14,6 +14,7 @@ validate()
     exit 1
     else
     echo "$1 is installed successfully"
+    fi
 }
 if [ $? -eq 0 ];then
 echo "$1 is already installed...........skipping"
