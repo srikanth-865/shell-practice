@@ -17,9 +17,8 @@ validate()
     fi
 }
 
-if [ $? -eq 0 ];then
-echo "$1 is already installed...........skipping"
-validate $1 $?
+if [ $? -ne 0 ];then
+echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
 dnf install $1 -y
