@@ -1,11 +1,12 @@
 #!/bin/bash
-userid=$(id -u)
+userid=$(id -u)   #we pass our user id root user id is 0 then script executed 
 if  [   $userid -ne 0 ];then
 echo "Please run this script with root access"
 exit 1
 fi
-dnf list installed mysql
-VALIDATE()
+dnf list installed mysql   #first we check is it installed mysql or not if it not installed so it give 1 >statuscode
+
+VALIDATE()  # whatevr repeating code is putting in functions we call by parameters 
 {
     if [ $2 -ne 0 ]; then
         echo "Installing $1 is ... FAILED"
@@ -15,12 +16,12 @@ VALIDATE()
     fi
 }
 
-if [ $? -eq 0 ]; then
+if [ $? -eq 0 ]; then 
     echo "MySQL is already installed ... SKIPPING"
 else
-    echo "Installing MySQL"
+    echo "Installing MySQL"  #starts here steps 
     dnf install mysql -y
-    VALIDATE MySQL $?  #here we are passing arguments $1=mysql & $2=$?
+    VALIDATE MySQL $?  #here we are passing arguments $1=MYSQL & $2=0
 fi
 
 dnf list installed nginx

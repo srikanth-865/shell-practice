@@ -1,9 +1,10 @@
+#!/bin/bash
 days=14
 source=/var/log/roboshop
 destination=/var/log/logs-archieve
 file=$(find $source -name "*.log" -type f -mtime +$days)
 
-tar -czvf $destination/logsfiles.tar.gz $file
+tar -czvf $destination/logsfiles.tar.gz $file  #we create logs files into destination by taking values in file variable
 if [ $? -eq 0 ];then
 echo "backup is done"
 else

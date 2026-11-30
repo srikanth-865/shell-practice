@@ -1,6 +1,7 @@
 #!/bin/bash
 num1=8
 num2=5
+#num2=srikanth if we give like this bydefault linux takes as 0 value
 sum=$(($num1+$num2))
 echo "sum is :$sum"
 
