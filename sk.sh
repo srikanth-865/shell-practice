@@ -22,5 +22,5 @@ echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
 dnf install $1 -y
-fi
 validate $1 $?
+fi
