@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #Without using validate() function here we use set and trap if any error occurs it will come out of execuiton and give error linenumber by trap
-#but its not recommende we use function by validation error 
+#but its not recommend use set -e but we are using function by validation error 
 set -e
 USERID=$(id -u)
 LOGS_DIR=/var/log/shell-script
