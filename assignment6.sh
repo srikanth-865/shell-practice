@@ -36,7 +36,7 @@
 
 num=4
 div=$(($num%2))
-if [ $div -eq 0];then
+if [ $div -eq 0]; then
 echo "even number"
 else
 echo "odd number"
