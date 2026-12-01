@@ -25,3 +25,4 @@ echo "-----installing $1 ---------"
 dnf install $1 -y
 validate $1 $?
 fi
+done
