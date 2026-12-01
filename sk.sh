@@ -14,7 +14,7 @@ fi
 echo "directory is there running"
 files=$(find $directory -name "*.log" -type f -mtime +$days)
 
-if [ -z $files  ];then   #we are giving condition is the files are there or not
+if [ -z "$files"  ];then   #we are giving condition is the files are there or not
 echo " No files are there in directory"
 exit 0
 fi
@@ -24,10 +24,6 @@ echo " files are there retieving"
 while IFS= read -r file
 do
 
-echo "files are $file"
+  echo "files are $file"
 
 done <<< "$files"
-
-
-
-
