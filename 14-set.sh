@@ -1,5 +1,7 @@
 #!/bin/bash
 
+#Without using validate() function here we use set and trap if any error occurs it will come out of execuiton and give error linenumber by trap
+#but its not recommende we use function by validation error 
 set -e
 USERID=$(id -u)
 LOGS_DIR=/var/log/shell-script
@@ -35,64 +37,3 @@ done
 
 
 
-# so if we use set -e and trap command any error occurs it will come out of execution and print trap command 
-
-# Yes, that's correct in most cases.
-
-# When you use set -e together with trap ERR:
-
-# A command fails (returns a non-zero exit status).
-# The ERR trap executes.
-# Because of set -e, the script exits immediately (unless the failure occurs in one of the shell's exceptions, such as certain if conditions).
-# Example
-# #!/bin/bash
-
-# set -e
-
-# trap 'echo "Error occurred. Exiting..."' ERR
-
-# echo "Step 1"
-
-# mkdir /tmp/demo
-
-# mkdir /tmp/demo    # This fails if the directory already exists
-
-# echo "Step 2"
-# Output
-# Step 1
-# mkdir: cannot create directory '/tmp/demo': File exists
-# Error occurred. Exiting...
-
-# Notice that Step 2 is never printed because:
-
-# mkdir failed.
-# trap ERR printed the error message.
-# set -e terminated the script.
-
-
-# Without set -e -------------------------------------------------
-# #!/bin/bash
-
-# trap 'echo "Error occurred"' ERR
-
-# echo "Step 1"
-
-# mkdir /tmp/demo
-
-# mkdir /tmp/demo
-
-# echo "Step 2"
-
-# Output:
-
-# Step 1
-# mkdir: cannot create directory '/tmp/demo': File exists
-# Error occurred
-# Step 2
-
-# Here, the script continues because set -e is not enabled.
-
-# Easy way to remember
-# set -e → Stop the script when a command fails.
-# trap ERR → Run this command when a command fails.
-# Together → Print the trap message, then exit the script (in the common case of an unhandled command failure).

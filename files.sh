@@ -1,4 +1,3 @@
-
 #!/bin/bash
 #getting file in our directory
 file=$(ls *.sh)

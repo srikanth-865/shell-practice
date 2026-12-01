@@ -1,7 +1,7 @@
  #!/bin/bash
 greet()
 {
-    echo "hello good $1"
+    echo "hello $1"
 }
 greet "good morning"
 greet "good evening"
