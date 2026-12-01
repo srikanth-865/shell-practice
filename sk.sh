@@ -23,6 +23,6 @@ if [ $? -eq 0 ];then
 echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
-dnf install $1 -y  >> 
+dnf install $1 -y
 validate $1 $?
 fi  
