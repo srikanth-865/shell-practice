@@ -25,5 +25,4 @@ while IFS= read -r file
 do
 
   echo "files are $file"
-
 done <<< "$files"
