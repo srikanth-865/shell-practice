@@ -4,8 +4,7 @@ if [ $user_id -ne 0 ];then
 echo "please run with root user"
 exit 1
 fi
-
-dnf list installed $1  
+ 
 validate()
 {
     if [ $2 -eq 0 ];then
@@ -18,11 +17,13 @@ validate()
 
 for i in $@ 
 do
+
+dnf list installed $i
 if [ $? -eq 0 ];then
 echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
-dnf install $1 -y
+dnf install $i -y
 validate $1 $?
 fi
 done
