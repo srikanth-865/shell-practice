@@ -21,7 +21,7 @@ dnf list installed $i
 if [ $? -eq 0 ];then
 echo "already installed skipping ...."
 else 
-echo "-----installing $1 ---------"
+echo "-----installing $i ---------"
 dnf install $i -y
 validate $i $?
 fi
