@@ -1,5 +1,4 @@
 #!/bin/bash
-
 user_id=$(id -u)
 if [ $user_id -ne 0 ];then
 echo "please run with root user"
@@ -25,4 +24,4 @@ else
 echo "-----installing $1 ---------"
 dnf install $1 -y
 validate $1 $?
-fi  
+fi
