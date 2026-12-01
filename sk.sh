@@ -8,10 +8,10 @@ fi
 validate()
 {
     if [ $2 -eq 0 ];then
-    echo "$1 is installed"
+    echo "$i is installed"
     exit 1
     else
-    echo "$1 is not installed"
+    echo "$i is not installed"
     fi
 }
 
@@ -19,7 +19,7 @@ for i in $@
 do
 dnf list installed $i
 if [ $? -eq 0 ];then
-echo "already installed skipping ...."
+echo "$i :is already installed skipping ...."
 else 
 echo "-----installing $i ---------"
 dnf install $i -y
