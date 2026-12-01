@@ -1,4 +1,5 @@
 #!/bin/bash
+# we are installing dynamicalyy by passing in terminal sh 09-install.sh redis mysql
 user_id=$(id -u)
 if [ $user_id -ne 0 ];then
 echo "please run with root user"
