@@ -14,7 +14,7 @@ fi
 echo "directory is there running"
 files=$(find $directory -name "*.log" -type f -mtime +$days)
 
-if [ -f "$files"  ]; then   #we are giving condition is the files are there or not
+if [ -d "$files"  ]; then   #we are giving condition is the files are there or not
 echo " No files are there in directory"
 exit 0
 fi
