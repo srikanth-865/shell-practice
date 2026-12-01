@@ -6,19 +6,20 @@ sudo mkdir -p $logs_folder
 sudo chmod -R 755 $logs_folder
 sudo chown -R ec2-user:ec2-user $logs_folder
 logs_file="$logs_folder/$0.log"
+
 user_id=$(id -u)
 if [ $user_id -ne 0 ];then
-echo "please run with root user"
+echo "please run with root user" | tee -a $logs_file
 exit 1
 fi
  
 validate()
 {
     if [ $2 -eq 0 ];then
-    echo "$i is installed"
+    echo "$i is installed" | tee -a $logs_file
     exit 1
     else
-    echo "$i is not installed"
+    echo "$i is not installed" | tee -a $logs_file
     fi
 }
 
@@ -26,10 +27,10 @@ for i in $@
 do
 dnf list installed $i
 if [ $? -eq 0 ];then
-echo "$i :is already installed skipping ...."
+echo "$i :is already installed skipping ...."  | tee -a $logs_file
 else 
 echo "-----installing $i ---------"
-dnf install $i -y
+dnf install $i -y  &>> $logs_file
 validate $i $?
 fi
 done
