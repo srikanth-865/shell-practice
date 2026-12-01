@@ -35,7 +35,7 @@
 
 
 num=4
-div=$($num%2)
+div=$(($num%2))
 if [ $div -eq 0]
 echo "even number"
 else
