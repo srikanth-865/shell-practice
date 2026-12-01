@@ -8,10 +8,10 @@ fi
 validate()
 {
     if [ $2 -eq 0 ];then
-    echo "$1 is not installed"
+    echo "$1 is installed"
     exit 1
     else
-    echo "$1 is installed successfully"
+    echo "$1 is not installed"
     fi
 }
 
