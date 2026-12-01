@@ -25,5 +25,6 @@ while IFS= read -r file
 do
 
   echo "files are $file"
-  rm -f "deleting the file $file"
+  rm -f $file
+  echo  "deleting the file $file"
 done <<< "$files"
