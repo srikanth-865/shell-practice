@@ -17,13 +17,12 @@ validate()
 
 for i in $@ 
 do
-
 dnf list installed $i
 if [ $? -eq 0 ];then
 echo "already installed skipping ...."
 else 
 echo "-----installing $1 ---------"
 dnf install $i -y
-validate $1 $?
+validate $i $?
 fi
 done
