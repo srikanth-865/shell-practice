@@ -2,7 +2,7 @@
 
 filename=$1
 if [ $# -ne 1 ];then
-echo"provide path of file"
+echo "provide path of file"
 exit 1
 fi
 
