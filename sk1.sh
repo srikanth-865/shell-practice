@@ -9,5 +9,5 @@ fi
 if [ -f $1 ];then
 echo "file is exist"
 else
-echo "file is exist"
+echo "file is not exist"
 fi
