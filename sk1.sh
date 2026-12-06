@@ -25,16 +25,19 @@ files=$(find "$source_dir" -type f -name "*.log" -mtime +"$days")
 while IFS= read -r file
 do
 echo "$file"
-
-tar -czvf "$dest_dir"/logs-arcieves.tar.gz "$file"
-
 done <<<"$files"
+
+archieve="$dest_dir/logs-archieve.tar.gz"
+
+tar -czvf "$archieve" $file"
 
 if [ $? -ne 0 ]; then
 echo "archieving is not done"
 else
 echo "archieving is done"
 fi
+
+
 
 
 
