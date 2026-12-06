@@ -1,13 +1,19 @@
 #!/bin/bash
+source_dir=$1  #/var/log/roboshop
+dest_dir=$2 #/var/log/archieve
+mkdir -p "$source_dir"
 
-filename=$1
-if [ $# -ne 1 ];then
-echo "provide path of file"
+if [ -z "$source_dir" ] && [ -z "$dest_dir" ]; then
+echo "provide a directory names "
 exit 1
 fi
 
-if [ -f $1 ];then
-echo "file is exist"
-else
-echo "file is not exist"
+if [ !-d "$source_dir" ];then
+echo "Directory is not exist please check it"
+exit 1
+fi
+
+if [ !-d "$dest_dir" ];then
+echo "Directory is not exist please check it"
+exit 1
 fi

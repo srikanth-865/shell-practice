@@ -1,7 +1,7 @@
  #!/bin/bash
 
 SOURCE_DIR=$1 #/var/log/roboshop
-DEST_DIR=$2 #/var/log/logs-archieve
+DEST_DIR=$2 #/var/log/logs-archieve its a directory
 DAYS=${3:-14}
 
 if [ -z "$SOURCE_DIR" ] || [ -z "$DEST_DIR" ]; then
