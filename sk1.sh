@@ -29,7 +29,7 @@ done <<<"$files"
 
 archieve="$dest_dir/logs-archieve.tar.gz"
 
-tar -czvf "$archieve" "$file"
+tar -czvf "$archieve" "$files"
 
 if [ $? -ne 0 ]; then
 echo "archieving is not done"
