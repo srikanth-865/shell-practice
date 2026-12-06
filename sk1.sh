@@ -2,7 +2,7 @@
 source_dir=$1  #/var/log/roboshop
 dest_dir=$2 #/var/log/archieve
 mkdir -p "$source_dir"
-mkdir -p "$dest_dir
+mkdir -p "$dest_dir"
 
 if [ -z "$source_dir" ] && [ -z "$dest_dir" ]; then
 echo "provide a directory names "
