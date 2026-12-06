@@ -26,14 +26,16 @@ while IFS= read -r file
 do
 echo "$file"
 
+tar -czvf "$dest_dir"/logs-arcieves.tar.gz "$file"
+
 done <<<"$files"
 
 if [ $? -ne 0 ]; then
-echo "log files are not there"
-exit 1
+echo "archieving is not done"
+else
+echo "archieving is done"
 fi
 
-tar -czvf "$dest_dir"/logs-arcieves.tar.gz "$files"
 
 
 
