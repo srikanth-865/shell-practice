@@ -9,11 +9,11 @@ exit 1
 fi
 
 if [ ! -d "$source_dir" ];then
-echo "Directory is not exist please check it"
+echo "source Directory is not exist please check it"
 exit 1
 fi
 
 if [ ! -d "$dest_dir" ];then
-echo "Directory is not exist please check it"
+echo "dest Directory is not exist please check it"
 exit 1
 fi
