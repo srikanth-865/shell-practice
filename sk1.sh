@@ -1,12 +1,8 @@
 #!/bin/bash
 
 threshold=20
-diskusage=$(df -hT | grep -v Filesystem)
+disk=$(df -hT)
 
-while IFS= read -r file
-do
+usage=$($disk | awk '{print $6+0}')
+echo : $usage 
 
-usage=$( echo  $file | awk '{print $6}')
-partition=$( echo $file | awk '{print $7}')
-
-done <<< "$diskusage"
