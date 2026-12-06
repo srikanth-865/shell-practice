@@ -9,8 +9,9 @@ do
     usage=$(echo "$line" | awk '{print $1}')
     process=$(echo "$line" | awk '{print $2}')
 
-    if [ "$usage" -ge "$threshold" ]; then
-        echo "Memory usage: $usage% and Process: $process"
+       if awk -v usage="$usage" -v threshold="$threshold" 'BEGIN {exit !(usage >= threshold)}'
+    then
+        echo "CPU usage: $usage% and Process: $process"
     fi
 
 done <<< "$cpu"
