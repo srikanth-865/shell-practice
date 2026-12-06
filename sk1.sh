@@ -9,6 +9,6 @@ do
 usage=$(echo $line | awk '{print $6+0}')
 partiton=$(echo $line | awk '{print $7}')
 
-  echo "Disk usage: $usage and Partition: $partition"
+  echo "Disk usage: $usage and Partition: $partiton"
 
 done <<< "$disk"
