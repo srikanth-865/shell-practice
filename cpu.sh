@@ -2,7 +2,7 @@
 
 threshold=0.1
 
-memory=$(ps aux --sort=-%mem | awk 'NR>1 {print $4, $11}')
+cpu=$(ps aux --sort=-%mem | awk 'NR>1 {print $3, $11}')
 
 while IFS= read -r line
 do
@@ -13,4 +13,4 @@ do
         echo "Memory usage: $usage% and Process: $process"
     fi
 
-done <<< "$memory"
+done <<< "$cpu"
