@@ -1,7 +1,7 @@
 #!/bin/bash
 
 threshold=20
-diskusage=$(df -hT)
+diskusage=$(df -hT | grep -v Filesystem)
 
 while IFS= read -r file
 do
