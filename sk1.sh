@@ -1,7 +1,7 @@
 #!/bin/bash
 
 threshold=20
-disk=$(df -hT)
+disk=$(df -hT - grep -v Filesystem)
 
 while IFS= read -r line
 do
