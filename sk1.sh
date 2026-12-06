@@ -37,14 +37,13 @@ archieve="$dest_dir/logs-archieve.tar.gz"
 
 tar -czvf $archieve $files
 
-if [ $? -ne 0 ]; then
-echo "archieving is not done"
-exit 1
-else
-echo "archieving is done"
-while IFS= read -r file
+if [ $? -eq 0 ]; then
+echo "archieving is done & going to deleteing "
+while IFS= read -r logs
 do
-rm -f "$file"
-echo "log files are deleting "$file"
-done <<<"$files"
+rm -f "$logs"
+echo "log files are deleting "$logs"
+done <<< "$files"
+else
+  echo "archieveial is not done"
 fi
