@@ -5,7 +5,7 @@ mkdir -p "$source_dir"
 mkdir -p "$dest_dir"
 days=30
 
-if [ -z "$source_dir" ] && [ -z "$dest_dir" ]; then
+if [ -z "$source_dir" ] || [ -z "$dest_dir" ]; then
 echo "provide a directory names "
 exit 1
 fi
@@ -20,7 +20,7 @@ echo "dest Directory is not exist please check it"
 exit 1
 fi
 
-files=$(find / "$source_dir" -type f -name "*.log" -mtime +"$days")
+files=$(find "$source_dir" -type f -name "*.log" -mtime +"$days")
 
 while IFS= read -r file
 do
@@ -33,7 +33,7 @@ echo "log files are not there"
 exit 1
 fi
 
-tar -czf "$dest_dir"/logs-arcieves.tar.gz "$files"
+tar -czvf "$dest_dir"/logs-arcieves.tar.gz "$files" 2>/dev/null
 
 
 
