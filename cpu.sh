@@ -2,7 +2,7 @@
 
 threshold=0.1
 
-cpu=$(ps aux --sort=-%mem | awk 'NR>1 {print $3, $11}')
+cpu=$(ps aux --sort=-%cpu | awk 'NR>1 {print $3, $11}')
 
 while IFS= read -r line
 do
