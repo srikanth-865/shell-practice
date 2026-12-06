@@ -43,7 +43,7 @@ echo "archieving is done & going to deleteing "
 while IFS= read -r logs
 do
 rm -f "$logs"
-echo "log files are deleting "$logs"
+echo "log files are deleting: $logs"
 done <<< "$files"
 
 else
