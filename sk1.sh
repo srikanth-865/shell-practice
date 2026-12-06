@@ -26,7 +26,7 @@ while IFS= read -r file
 do
 echo "$file"
 
-done<<<"$files"
+done <<<"$files"
 
 if [ $? - ne 0 ]; then
 echo "log files are not there"
