@@ -6,8 +6,8 @@ disk=$(df -hT | grep -v Filesystem)
 while IFS= read -r line
 do
 
-usage=$(echo $line | awk '{print $6+0}')
+usage=$($line | awk '{print $6+0}')
 
-echo : "$usage" 
+echo "$usage" 
 
 done <<< "$disk"
