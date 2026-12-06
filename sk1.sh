@@ -22,6 +22,12 @@ fi
 
 files=$(find "$source_dir" -type f -name "*.log" -mtime +"$days")
 
+# Check whether log files exist
+if [ -z "$files" ]; then
+    echo "No old log files found"
+    exit 0
+fi
+
 while IFS= read -r file
 do
 echo "$file"
@@ -29,7 +35,7 @@ done <<<"$files"
 
 archieve="$dest_dir/logs-archieve.tar.gz"
 
-tar -czvf "$archieve" "$files"
+tar -czvf $archieve $files
 
 if [ $? -ne 0 ]; then
 echo "archieving is not done"
