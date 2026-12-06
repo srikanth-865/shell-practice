@@ -39,6 +39,12 @@ tar -czvf $archieve $files
 
 if [ $? -ne 0 ]; then
 echo "archieving is not done"
+exit 1
 else
 echo "archieving is done"
+while IFS= read -r file
+do
+rm -f "$file"
+echo "log files are deleting "$file"
+done <<<"$files"
 fi
