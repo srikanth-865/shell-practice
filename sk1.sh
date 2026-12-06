@@ -8,12 +8,12 @@ echo "provide a directory names "
 exit 1
 fi
 
-if [ !-d "$source_dir" ];then
+if [ ! -d "$source_dir" ];then
 echo "Directory is not exist please check it"
 exit 1
 fi
 
-if [ !-d "$dest_dir" ];then
+if [ ! -d "$dest_dir" ];then
 echo "Directory is not exist please check it"
 exit 1
 fi
