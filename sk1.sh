@@ -20,7 +20,7 @@ echo "dest Directory is not exist please check it"
 exit 1
 fi
 
-files=find "$source_dir" -type f -name "*.log" -mtime +"$days"
+files=find / "$source_dir" -type f -name "*.log" -mtime +"$days"
 
 while IFS= read -r file
 do
