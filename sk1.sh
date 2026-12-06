@@ -6,7 +6,7 @@ diskusage=$(df -hT | grep -v Filesystem)
 while IFS= read -r file
 do
 
-usage=$( $file | awk '{print $6}')
-partition=$( $file | awk '{print $7}')
+usage=$( echo  $file | awk '{print $6}')
+partition=$( echo $file | awk '{print $7}')
 
 done <<< "$diskusage"
