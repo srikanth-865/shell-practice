@@ -33,7 +33,9 @@ echo "log files are not there"
 exit 1
 fi
 
-tar -czvf "$dest_dir"/logs-arcieves.tar.gz "$files" 2>/dev/null
+tar -czvf "$dest_dir"/logs-arcieves.tar.gz "$files"
+
+
 
 
 
