@@ -27,3 +27,12 @@ do
 echo "$file"
 done<<<"$files"
 
+if [ $? - ne 0 ]; then
+echo "log files are not there"
+exit 1
+fi
+
+tar -czf "$dest_dir"/logs-arcieves.tar.gz "$source_dir" "$files"
+
+
+
